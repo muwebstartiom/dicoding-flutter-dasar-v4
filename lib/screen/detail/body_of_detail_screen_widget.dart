@@ -48,7 +48,7 @@ class BodyOfDetailScreenWidget extends StatelessWidget {
                   errorBuilder: (context, error, stack) {
                     return Container(
                       height: 250,
-                      color: Theme.of(context).colorScheme.surfaceVariant,
+                      color: Theme.of(context).colorScheme.onError,
                       alignment: Alignment.center,
                       child: Icon(
                         Icons.broken_image,
