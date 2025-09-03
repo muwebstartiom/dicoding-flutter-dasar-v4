@@ -5,14 +5,14 @@ import 'package:provider/provider.dart';
 import 'package:s2/data/api/api_services.dart';
 import 'package:s2/data/local/local_database_service.dart';
 import 'package:s2/data/local/shared_preferences_service.dart';
-import 'package:s2/data/local/notification_service.dart'; // ⬅️ ADD
+import 'package:s2/data/local/notification_service.dart';
 import 'package:s2/provider/bookmark/local_database_provider.dart';
 import 'package:s2/provider/detail/resto_detail_provider.dart';
 import 'package:s2/provider/home/resto_list_provider.dart' as list_provider;
 import 'package:s2/provider/home/resto_search_provider.dart' as search_provider;
 import 'package:s2/provider/main/index_nav_provider.dart';
 import 'package:s2/provider/theme/theme_provider.dart';
-import 'package:s2/provider/notif/notif_provider.dart'; // ⬅️ ADD
+import 'package:s2/provider/notif/notif_provider.dart';
 
 import 'package:s2/screen/detail/detail_screen.dart';
 import 'package:s2/screen/home/splash_screen.dart';
@@ -57,17 +57,20 @@ Future<void> main() async {
 
         ChangeNotifierProvider(create: (_) => IndexNavProvider()),
         ChangeNotifierProvider(
-          create: (ctx) => list_provider.RestoListProvider(ctx.read<ApiServices>()),
+          create: (ctx) =>
+              list_provider.RestoListProvider(ctx.read<ApiServices>()),
         ),
         ChangeNotifierProvider(
           create: (ctx) => RestoDetailProvider(ctx.read<ApiServices>()),
         ),
         ChangeNotifierProvider(
-          create: (ctx) => search_provider.RestoSearchProvider(ctx.read<ApiServices>()),
+          create: (ctx) =>
+              search_provider.RestoSearchProvider(ctx.read<ApiServices>()),
         ),
         Provider(create: (_) => LocalDatabaseService()),
         ChangeNotifierProvider(
-          create: (ctx) => LocalDatabaseProvider(ctx.read<LocalDatabaseService>()),
+          create: (ctx) =>
+              LocalDatabaseProvider(ctx.read<LocalDatabaseService>()),
         ),
       ],
       child: const MyApp(),
@@ -93,7 +96,9 @@ class MyApp extends StatelessWidget {
           title: 'Restaurant App',
           theme: light,
           darkTheme: dark,
-          themeMode: themeProvider.isDarkMode ? ThemeMode.dark : ThemeMode.light,
+          themeMode: themeProvider.isDarkMode
+              ? ThemeMode.dark
+              : ThemeMode.light,
           initialRoute: NavigationRoute.splashRoute.name,
           routes: {
             NavigationRoute.splashRoute.name: (_) => const SplashScreen(),

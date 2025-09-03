@@ -5,7 +5,7 @@ import 'package:timezone/data/latest_all.dart' as tz;
 import 'package:timezone/timezone.dart' as tz;
 
 final FlutterLocalNotificationsPlugin flutterLocalNotificationsPlugin =
-FlutterLocalNotificationsPlugin();
+    FlutterLocalNotificationsPlugin();
 
 class NotificationService {
   final _notificationId = 1;
@@ -26,31 +26,30 @@ class NotificationService {
     await flutterLocalNotificationsPlugin.initialize(initializationSettings);
   }
 
-
   Future<bool> _isAndroidPermissionGranted() async {
     return await flutterLocalNotificationsPlugin
-        .resolvePlatformSpecificImplementation<
-        AndroidFlutterLocalNotificationsPlugin
-    >()
-        ?.areNotificationsEnabled() ??
+            .resolvePlatformSpecificImplementation<
+              AndroidFlutterLocalNotificationsPlugin
+            >()
+            ?.areNotificationsEnabled() ??
         false;
   }
 
   Future<bool> _requestAndroidNotificationsPermission() async {
     return await flutterLocalNotificationsPlugin
-        .resolvePlatformSpecificImplementation<
-        AndroidFlutterLocalNotificationsPlugin
-    >()
-        ?.requestNotificationsPermission() ??
+            .resolvePlatformSpecificImplementation<
+              AndroidFlutterLocalNotificationsPlugin
+            >()
+            ?.requestNotificationsPermission() ??
         false;
   }
 
   Future<bool> _requestExactAlarmsPermission() async {
     return await flutterLocalNotificationsPlugin
-        .resolvePlatformSpecificImplementation<
-        AndroidFlutterLocalNotificationsPlugin
-    >()
-        ?.requestExactAlarmsPermission() ??
+            .resolvePlatformSpecificImplementation<
+              AndroidFlutterLocalNotificationsPlugin
+            >()
+            ?.requestExactAlarmsPermission() ??
         false;
   }
 
@@ -58,8 +57,8 @@ class NotificationService {
     if (defaultTargetPlatform == TargetPlatform.iOS) {
       final iOSImplementation = flutterLocalNotificationsPlugin
           .resolvePlatformSpecificImplementation<
-          IOSFlutterLocalNotificationsPlugin
-      >();
+            IOSFlutterLocalNotificationsPlugin
+          >();
       return await iOSImplementation?.requestPermissions(
         alert: true,
         badge: true,
@@ -68,8 +67,8 @@ class NotificationService {
     } else if (defaultTargetPlatform == TargetPlatform.android) {
       final androidImplementation = flutterLocalNotificationsPlugin
           .resolvePlatformSpecificImplementation<
-          AndroidFlutterLocalNotificationsPlugin
-      >();
+            AndroidFlutterLocalNotificationsPlugin
+          >();
       final requestNotificationsPermission = await androidImplementation
           ?.requestNotificationsPermission();
       final notificationEnabled = await _isAndroidPermissionGranted();
@@ -96,7 +95,6 @@ class NotificationService {
       now.month,
       now.day,
       11,
-      41
     );
     if (scheduledDate.isBefore(now)) {
       scheduledDate = scheduledDate.add(const Duration(days: 1));
@@ -137,7 +135,7 @@ class NotificationService {
 
   Future<List<PendingNotificationRequest>> pendingNotificationRequests() async {
     final List<PendingNotificationRequest> pendingNotificationRequests =
-    await flutterLocalNotificationsPlugin.pendingNotificationRequests();
+        await flutterLocalNotificationsPlugin.pendingNotificationRequests();
     return pendingNotificationRequests;
   }
 

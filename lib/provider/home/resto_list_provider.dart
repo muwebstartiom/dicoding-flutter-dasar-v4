@@ -12,12 +12,19 @@ class RestoListProvider extends ChangeNotifier {
   RestoListResultState get resultState => _resultState;
 
   Future<void> fetchRestoList() async {
-    final result = await _apiServices.getRestoList();
+    _resultState = RestoListLoadingState();
+    notifyListeners();
 
-    if (result.error) {
-      _resultState = RestoListErrorState(result.message);
-    } else {
-      _resultState = RestoListLoadedState(result.restaurants);
+    try {
+      final result = await _apiServices.getRestoList();
+
+      if (result.error) {
+        _resultState = RestoListErrorState(result.message);
+      } else {
+        _resultState = RestoListLoadedState(result.restaurants);
+      }
+    } catch (e) {
+      _resultState = RestoListErrorState('Terjadi kesalahan saat memuat data.');
     }
     notifyListeners();
   }

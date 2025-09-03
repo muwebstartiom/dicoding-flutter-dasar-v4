@@ -8,6 +8,16 @@ class BodyOfDetailScreenWidget extends StatelessWidget {
   const BodyOfDetailScreenWidget({super.key, required this.restoDetail});
   @override
   Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final isDark = theme.brightness == Brightness.dark;
+
+    // Palet chip dinamis
+    const darkGreen = Color(0xFF103611); // ijo gelap
+    final amberBg = Colors.amber.shade300;
+
+    final chipBg = isDark ? darkGreen : amberBg;
+    final chipLabelColor = isDark ? Colors.white : Colors.brown.shade900;
+    final chipBorder = isDark ? const Color(0xFF1E4C27) : Colors.amber.shade700;
     return SingleChildScrollView(
       child: Padding(
         padding: const EdgeInsets.all(16.0),
@@ -51,13 +61,20 @@ class BodyOfDetailScreenWidget extends StatelessWidget {
                 children: restoDetail.categories
                     .map(
                       (category) => Chip(
-                        backgroundColor: const Color.fromARGB(255, 16, 54, 17),
+                        backgroundColor: chipBg,
+                        side: BorderSide(
+                          color: chipBorder,
+                          width: isDark ? 0.6 : 0.8,
+                        ),
                         shape: RoundedRectangleBorder(
                           borderRadius: BorderRadius.circular(10.0),
                         ),
                         label: Text(
                           category.name,
-                          style: TextStyle(fontWeight: FontWeight.w700),
+                          style: TextStyle(
+                            fontWeight: FontWeight.w700,
+                            color: chipLabelColor,
+                          ),
                         ),
                       ),
                     )
