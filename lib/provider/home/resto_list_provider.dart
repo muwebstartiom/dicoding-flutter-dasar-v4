@@ -1,3 +1,5 @@
+import 'dart:io';
+
 import 'package:flutter/widgets.dart';
 import 'package:s2/data/api/api_services.dart';
 import 'package:s2/static/resto_list_result_state.dart';
@@ -23,7 +25,11 @@ class RestoListProvider extends ChangeNotifier {
       } else {
         _resultState = RestoListLoadedState(result.restaurants);
       }
-    } catch (e) {
+    } on SocketException {
+      _resultState = RestoListErrorState(
+        'Tidak ada koneksi internet. Periksa jaringan Anda lalu coba lagi.',
+      );
+    } catch (_) {
       _resultState = RestoListErrorState('Terjadi kesalahan saat memuat data.');
     }
     notifyListeners();

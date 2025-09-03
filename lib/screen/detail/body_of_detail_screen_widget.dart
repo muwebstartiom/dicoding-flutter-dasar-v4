@@ -26,10 +26,38 @@ class BodyOfDetailScreenWidget extends StatelessWidget {
           children: [
             Hero(
               tag: 'restaurant_hero_${restoDetail.id}',
-              child: Image.network(
-                'https://restaurant-api.dicoding.dev/images/medium/${restoDetail.pictureId}',
-                fit: BoxFit.cover,
-                height: 250,
+              child: ClipRRect(
+                borderRadius: BorderRadius.circular(12),
+                child: Image.network(
+                  'https://restaurant-api.dicoding.dev/images/medium/${restoDetail.pictureId}',
+                  fit: BoxFit.cover,
+                  height: 250,
+                  loadingBuilder: (context, child, progress) {
+                    if (progress == null) return child;
+                    return Container(
+                      height: 250,
+                      color: Theme.of(context).colorScheme.surfaceVariant,
+                      alignment: Alignment.center,
+                      child: const SizedBox(
+                        width: 24,
+                        height: 24,
+                        child: CircularProgressIndicator(strokeWidth: 2),
+                      ),
+                    );
+                  },
+                  errorBuilder: (context, error, stack) {
+                    return Container(
+                      height: 250,
+                      color: Theme.of(context).colorScheme.surfaceVariant,
+                      alignment: Alignment.center,
+                      child: Icon(
+                        Icons.broken_image,
+                        color: Theme.of(context).colorScheme.outline,
+                        size: 36,
+                      ),
+                    );
+                  },
+                ),
               ),
             ),
             Row(

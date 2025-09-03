@@ -1,3 +1,5 @@
+import 'dart:io';
+
 import 'package:flutter/widgets.dart';
 import 'package:s2/data/api/api_services.dart';
 import 'package:s2/data/model/resto_detail.dart';
@@ -13,22 +15,30 @@ class RestoDetailProvider extends ChangeNotifier {
 
   Future<void> fetchRestoDetail(String id) async {
     try {
-      _resultState = RestoDetailLoadingState();
-      notifyListeners();
-
-      final result = await _apiServices.getRestoDetail(id);
+      final result = await _apiServices
+          .getRestoDetail(id)
+          .timeout(const Duration(seconds: 15));
 
       if (result.error) {
-        _resultState = RestoDetailErrorState(result.message);
+        _resultState = RestoDetailErrorState(
+          result.message.isNotEmpty
+              ? result.message
+              : 'Terjadi kesalahan saat memuat detail restoran.',
+        );
       } else if (result.resto == null) {
-        _resultState = RestoDetailErrorState("Data resto kosong");
+        _resultState = RestoDetailErrorState('Data restoran tidak tersedia.');
       } else {
         _resultState = RestoDetailLoadedState(result.resto!);
       }
-      notifyListeners();
-    } catch (e) {
-      _resultState = RestoDetailErrorState(e.toString());
-      notifyListeners();
+    } on SocketException {
+      _resultState = RestoDetailErrorState(
+        'Tidak ada koneksi internet. Periksa jaringan Anda lalu coba lagi.',
+      );
+    } catch (_) {
+      _resultState = RestoDetailErrorState(
+        'Terjadi kesalahan yang tidak terduga. Coba lagi.',
+      );
     }
+    notifyListeners();
   }
 }

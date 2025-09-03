@@ -213,9 +213,7 @@ class _HomeScreenState extends State<HomeScreen> {
                           return Center(child: Text(message));
 
                         case RestoListNoneState():
-                          return const Center(
-                            child: CircularProgressIndicator(),
-                          );
+                          return const SizedBox.shrink();
                       }
                     },
                   );

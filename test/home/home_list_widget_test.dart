@@ -66,7 +66,9 @@ Resto _sampleResto({
   );
 }
 
-Future<Widget> _buildAppWithProviders(TestRestoListProvider listProvider) async {
+Future<Widget> _buildAppWithProviders(
+  TestRestoListProvider listProvider,
+) async {
   SharedPreferences.setMockInitialValues({});
   final prefs = await SharedPreferences.getInstance();
   final spService = SharedPreferencesService(prefs);
@@ -79,7 +81,9 @@ Future<Widget> _buildAppWithProviders(TestRestoListProvider listProvider) async 
     ],
     child: MaterialApp(
       home: const HomeScreen(),
-      routes: { NavigationRoute.detailRoute.name: (_) => const _DummyDetailPage() },
+      routes: {
+        NavigationRoute.detailRoute.name: (_) => const _DummyDetailPage(),
+      },
     ),
   );
 }
@@ -94,7 +98,7 @@ void main() {
       testProvider = TestRestoListProvider(ApiServices());
     });
 
-    testWidgets('1) Menampilkan loading spinner saat RestoListLoadingState', (tester) async {
+    testWidgets('1) Loading → spinner muncul', (tester) async {
       final app = await _buildAppWithProviders(testProvider);
       await mockNetworkImagesFor(() async {
         await tester.pumpWidget(app);
@@ -104,23 +108,24 @@ void main() {
       expect(find.byType(CircularProgressIndicator), findsOneWidget);
     });
 
-    testWidgets('2) Loaded → list tampil & tap item menavigasi ke detail', (tester) async {
+    testWidgets('2) Loaded → list tampil & tap item ke detail', (tester) async {
       final app = await _buildAppWithProviders(testProvider);
       await mockNetworkImagesFor(() async {
-        await tester.pumpWidget(app);
+        // Nonaktifkan Hero animation di test
+        await tester.pumpWidget(HeroControllerScope.none(child: app));
 
         final restos = [
           _sampleResto(id: 'a', name: 'Resto A', city: 'Bandung', rating: 4.2),
           _sampleResto(id: 'b', name: 'Resto B', city: 'Surabaya', rating: 4.8),
         ];
         testProvider.setStateForTest(RestoListLoadedState(restos));
-        await tester.pumpAndSettle();
+        await tester.pump();
 
         expect(find.text('Resto A'), findsOneWidget);
         expect(find.text('Resto B'), findsOneWidget);
 
         await tester.tap(find.text('Resto A'));
-        await tester.pumpAndSettle();
+        await tester.pumpAndSettle(const Duration(seconds: 1));
 
         expect(find.text('Detail Dummy'), findsOneWidget);
         expect(find.textContaining('Resto ID: a'), findsOneWidget);
@@ -149,7 +154,7 @@ void main() {
       expect(find.text('Tidak ada restoran yang ditemukan.'), findsNothing);
     });
 
-    testWidgets('5) fetchRestoList() dipanggil di initState HomeScreen', (tester) async {
+    testWidgets('5) initState → fetchRestoList() dipanggil', (tester) async {
       final app = await _buildAppWithProviders(testProvider);
       await mockNetworkImagesFor(() async {
         await tester.pumpWidget(app);

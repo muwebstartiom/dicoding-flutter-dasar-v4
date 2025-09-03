@@ -1,3 +1,4 @@
+// lib/screen/home/resto_card_widget.dart
 import 'package:flutter/material.dart';
 import 'package:s2/data/model/resto.dart';
 
@@ -9,7 +10,11 @@ class RestoCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final cs = Theme.of(context).colorScheme;
+
     return GestureDetector(
+      key: ValueKey('resto-card-${resto.id}'),
+      behavior: HitTestBehavior.opaque,
       onTap: onTap,
       child: Padding(
         padding: const EdgeInsets.symmetric(vertical: 8, horizontal: 16),
@@ -25,6 +30,31 @@ class RestoCard extends StatelessWidget {
                   width: 100,
                   height: 100,
                   fit: BoxFit.cover,
+                  // tampilkan shimmer ringkas / placeholder saat load
+                  loadingBuilder: (context, child, progress) {
+                    if (progress == null) return child;
+                    return Container(
+                      width: 100,
+                      height: 100,
+                      color: cs.surfaceVariant,
+                      alignment: Alignment.center,
+                      child: const SizedBox(
+                        width: 18,
+                        height: 18,
+                        child: CircularProgressIndicator(strokeWidth: 2),
+                      ),
+                    );
+                  },
+                  // fallback saat offline / gagal fetch
+                  errorBuilder: (context, error, stack) {
+                    return Container(
+                      width: 100,
+                      height: 100,
+                      color: cs.surfaceVariant,
+                      alignment: Alignment.center,
+                      child: Icon(Icons.broken_image, color: cs.outline),
+                    );
+                  },
                 ),
               ),
             ),
@@ -32,8 +62,6 @@ class RestoCard extends StatelessWidget {
             Expanded(
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
-                mainAxisAlignment: MainAxisAlignment.start,
-                mainAxisSize: MainAxisSize.min,
                 children: [
                   Text(
                     resto.name,
@@ -59,11 +87,9 @@ class RestoCard extends StatelessWidget {
                     children: [
                       const Icon(Icons.star, color: Colors.yellow),
                       const SizedBox.square(dimension: 4),
-                      Expanded(
-                        child: Text(
-                          resto.rating.toString(),
-                          style: Theme.of(context).textTheme.bodyMedium,
-                        ),
+                      Text(
+                        resto.rating.toString(),
+                        style: Theme.of(context).textTheme.bodyMedium,
                       ),
                     ],
                   ),
